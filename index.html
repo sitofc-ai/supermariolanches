@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="pt-BR" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Mario Lanche — Hamburgueria Artesanal na Pedreira, Belém</title>
+    <meta
+      name="description"
+      content="Hambúrguer artesanal, X-Tudo especial e maionese caseira muito saborosa na Pedreira, Belém - PA. Nota 4,5 no Google (129 avaliações). Abre às 19:30."
+    />
+    <meta property="og:title" content="Super Mario Lanche — Hamburgueria Artesanal na Pedreira, Belém" />
+    <meta
+      property="og:description"
+      content="O melhor custo-benefício da Pedreira: lanches de R$ 20 a R$ 40 com maionese caseira exclusiva. Peça pelo WhatsApp ou visite a Tv. Angustura, 1030."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root {
+        --font-display: 'Oswald', system-ui, sans-serif;
+        --font-sans: 'DM Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --scroll-y: 0;
+      }
+
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body { font-family: var(--font-sans); background-color: #0E0E10; color: #F5F5F7; overflow-x: clip; }
+      h1, h2, h3, .font-display { font-family: var(--font-display); }
+      .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+      @keyframes marquee-scroll {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+      }
+      .animate-marquee { display: flex; width: max-content; animation: marquee-scroll 28s linear infinite; will-change: transform; }
+      .marquee-wrapper:hover .animate-marquee { animation-play-state: paused; }
+
+      @keyframes btn-shimmer {
+        0% { transform: translateX(-140%) skewX(-20deg); }
+        100% { transform: translateX(240%) skewX(-20deg); }
+      }
+      .btn-shimmer-effect { position: relative; overflow: hidden; }
+      .btn-shimmer-effect::after {
+        content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+        transform: translateX(-140%) skewX(-20deg); pointer-events: none;
+      }
+      .btn-shimmer-effect:hover::after { animation: btn-shimmer 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+
+      @keyframes hero-rise {
+        0% { opacity: 0; transform: translate3d(0, 26px, 0); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .hero-stagger { opacity: 0; transform: translate3d(0, 26px, 0); }
+      .hero-ready .hero-stagger { animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      .hero-stagger-1 { animation-delay: 0.05s; }
+      .hero-stagger-2 { animation-delay: 0.14s; }
+      .hero-stagger-3 { animation-delay: 0.22s; }
+      .hero-stagger-4 { animation-delay: 0.30s; }
+      .hero-stagger-5 { animation-delay: 0.38s; }
+
+      @keyframes gentle-float {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -6px, 0); }
+      }
+      .animate-float-slow { animation: gentle-float 5.2s ease-in-out infinite; }
+
+      .reveal-section {
+        opacity: 0; transform: translate3d(0, 34px, 0);
+        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-section.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+      .reveal-item {
+        opacity: 0; transform: translate3d(0, 28px, 0) scale(0.975);
+        transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .is-visible .reveal-item, .reveal-item.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+      .reveal-left {
+        opacity: 0; transform: translate3d(-32px, 0, 0);
+        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-right {
+        opacity: 0; transform: translate3d(32px, 0, 0);
+        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .is-visible .reveal-left, .is-visible .reveal-right, .reveal-left.is-visible, .reveal-right.is-visible {
+        opacity: 1; transform: translate3d(0, 0, 0);
+      }
+
+      .reveal-scale {
+        opacity: 0; transform: translate3d(0, 24px, 0) scale(0.95);
+        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .is-visible .reveal-scale, .reveal-scale.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+      .scroll-parallax-slow { transform: translate3d(0, calc(min(var(--scroll-y, 0), 650) * -0.06px), 0); will-change: transform; }
+      .scroll-parallax-photo { transform: translate3d(0, calc(min(var(--scroll-y, 0), 700) * 0.045px), 0); will-change: transform; }
+
+      @keyframes scroll-cue {
+        0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.65; }
+        50% { transform: translate3d(0, 5px, 0); opacity: 1; }
+      }
+      .animate-scroll-cue { animation: scroll-cue 2s ease-in-out infinite; }
+
+      .nav-underline { position: relative; }
+      .nav-underline::after {
+        content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+        background-color: #FFB800; transform: scaleX(0); transform-origin: right;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .nav-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .animate-marquee, .animate-float-slow, .animate-scroll-cue,
+        .hero-ready .hero-stagger, .btn-shimmer-effect:hover::after { animation: none !important; }
+        .hero-stagger, .reveal-section, .reveal-item, .reveal-left, .reveal-right, .reveal-scale {
+          opacity: 1 !important; transform: none !important; transition: none !important;
+        }
+        .scroll-parallax-slow, .scroll-parallax-photo { transform: none !important; }
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#0E0E10] text-[#F5F5F7] antialiased selection:bg-[#E11D2A] selection:text-white">
+    <div class="relative min-h-screen bg-[#0E0E10] text-[#F5F5F7] overflow-x-clip">
+      <div
+        id="preloader-curtain"
+        class="fixed inset-0 z-50 bg-[#0E0E10] flex flex-col items-center justify-center px-6 transition-all duration-[680ms] ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-0 opacity-100"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute w-[520px] h-[520px] rounded-full opacity-60"
+          style="background: radial-gradient(circle, rgba(225,29,42,0.28) 0%, rgba(255,184,0,0.14) 38%, transparent 70%);"
+        ></div>
+
+        <div class="relative flex flex-col items-center text-center max-w-sm w-full">
+          <div class="mb-4">
+            <span class="inline-flex items-center select-none shrink-0" aria-label="Super Mario Lanches">
+              <svg width="220" height="124" viewBox="0 0 360 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Super Mario Lanches" class="block overflow-visible drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">
+                <defs>
+                  <linearGradient id="shield-bg-pre" x1="180" y1="10" x2="180" y2="195" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#161618" /><stop offset="100%" stop-color="#09090B" />
+                  </linearGradient>
+                  <linearGradient id="mario-grad-pre" x1="180" y1="54" x2="180" y2="122" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F5281F" /><stop offset="55%" stop-color="#D81212" /><stop offset="100%" stop-color="#9C0909" />
+                  </linearGradient>
+                  <linearGradient id="ribbon-grad-pre" x1="80" y1="126" x2="280" y2="164" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F29B00" /><stop offset="30%" stop-color="#FFC72C" /><stop offset="70%" stop-color="#FFC72C" /><stop offset="100%" stop-color="#E68A00" />
+                  </linearGradient>
+                  <path id="ribbon-curve-pre" d="M 96 150 Q 180 137 264 150" />
+                </defs>
+                <path d="M 180 10 C 236 10 278 24 294 42 C 330 48 346 66 346 92 C 346 118 330 135 294 141 C 272 158 228 175 180 194 C 132 175 88 158 66 141 C 30 135 14 118 14 92 C 14 66 30 48 66 42 C 82 24 124 10 180 10 Z" fill="url(#shield-bg-pre)" stroke="#D81919" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M 180 14.5 C 233 14.5 273 27.5 289 45 C 324 50.5 340 67.5 340 92 C 340 116.5 324 132.5 289 138 C 268 154 226 170 180 189 C 134 170 92 154 71 138 C 36 132.5 20 116.5 20 92 C 20 67.5 36 50.5 71 45 C 87 27.5 127 14.5 180 14.5 Z" fill="none" stroke="#F4EFE6" stroke-width="1.6" stroke-opacity="0.88" />
+                <path d="M 180 18.5 C 230 18.5 268 31 284 48 C 318 53 335 69 335 92 C 335 115 318 130 284 135 C 264 150 223 165.5 180 184 C 137 165.5 96 150 76 135 C 42 130 25 115 25 92 C 25 69 42 53 76 48 C 92 31 130 18.5 180 18.5 Z" fill="none" stroke="#FFB800" stroke-width="1.3" stroke-opacity="0.85" />
+                <path d="M 86 35 L 89.2 41.5 L 96.4 42.5 L 91.2 47.6 L 92.4 54.7 L 86 51.3 L 79.6 54.7 L 80.8 47.6 L 75.6 42.5 L 82.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                <path d="M 274 35 L 277.2 41.5 L 284.4 42.5 L 279.2 47.6 L 280.4 54.7 L 274 51.3 L 267.6 54.7 L 268.8 47.6 L 263.6 42.5 L 270.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                <text x="180" y="53" text-anchor="middle" fill="#111114" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3" transform="translate(0, 2)">SUPER</text>
+                <text x="180" y="53" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3">SUPER</text>
+                <text x="180" y="119" text-anchor="middle" fill="#070709" stroke="#070709" stroke-width="10" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5" transform="translate(0, 4)">MARIO</text>
+                <text x="180" y="119" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                <text x="180" y="119" text-anchor="middle" fill="url(#mario-grad-pre)" stroke="#7A0404" stroke-width="1.2" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                <path d="M 96 138 L 62 145 L 73 156 L 61 167 L 98 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 264 138 L 298 145 L 287 156 L 299 167 L 262 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 88 134 Q 180 119 272 134 L 267 161 Q 180 146 93 161 Z" fill="url(#ribbon-grad-pre)" stroke="#09090B" stroke-width="2.4" stroke-linejoin="round" />
+                <text fill="#111114" font-family="Oswald, sans-serif" font-weight="800" font-size="21.5" letter-spacing="2.4"><textPath href="#ribbon-curve-pre" startOffset="50%" text-anchor="middle">LANCHES</textPath></text>
+                <g transform="translate(180, 169)" fill="none" stroke="#FFB800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M -11 -2 C -11 -8 11 -8 11 -2 Z" /><line x1="-12" y1="1.5" x2="12" y2="1.5" /><path d="M -11 4.5 L -5 6.5 L 0 4.5 L 5 6.5 L 11 4.5" /><path d="M -10 8.5 H 10 C 10 11.5 -10 11.5 -10 8.5 Z" />
+                </g>
+                <path d="M 155 168 L 156.5 171 L 159.5 172.5 L 156.5 174 L 155 177 L 153.5 174 L 150.5 172.5 L 153.5 171 Z" fill="#FFB800" />
+                <path d="M 205 168 L 206.5 171 L 209.5 172.5 L 206.5 174 L 205 177 L 203.5 174 L 200.5 172.5 L 203.5 171 Z" fill="#FFB800" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-[#FFB800] uppercase">
+            <span>BELÉM · PA</span><span aria-hidden="true" class="text-white/30">·</span><span>PEDREIRA</span>
+          </div>
+
+          <div class="mt-7 w-full max-w-[260px]">
+            <div class="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
+              <div id="preloader-bar" class="h-full rounded-full transition-[width] duration-75 ease-out" style="width: 0%; background: linear-gradient(90deg, #E11D2A 0%, #FF6B00 55%, #FFB800 100%); box-shadow: 0 0 12px rgba(255, 184, 0, 0.55);"></div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs font-medium text-[#F5F5F7]/75">
+              <span class="tracking-wide">Acendendo a brasa</span>
+              <span id="preloader-pct" class="font-mono-num text-sm font-semibold text-[#FFB800]">00%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="ember-page" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 w-full h-full"></canvas>
+      <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 z-50 h-[2px] pointer-events-none transition-[width] duration-100 ease-out" style="width: 0%; background: linear-gradient(90deg, #E11D2A 0%, #FFB800 100%);"></div>
+
+      <div class="relative z-10">
+        <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-[#0E0E10]/85 border-b border-white/5 py-2.5">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
+            <a href="#inicio" aria-label="Super Mario Lanche — Início" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB800] rounded-lg shrink-0">
+              <span class="inline-flex items-center select-none shrink-0" aria-label="Super Mario Lanches">
+                <svg id="header-logo-svg" width="118" height="67" viewBox="0 0 360 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Super Mario Lanches" class="block overflow-visible drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] transition-all duration-300">
+                  <defs>
+                    <linearGradient id="shield-bg-hdr" x1="180" y1="10" x2="180" y2="195" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#161618" /><stop offset="100%" stop-color="#09090B" />
+                    </linearGradient>
+                    <linearGradient id="mario-grad-hdr" x1="180" y1="54" x2="180" y2="122" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F5281F" /><stop offset="55%" stop-color="#D81212" /><stop offset="100%" stop-color="#9C0909" />
+                    </linearGradient>
+                    <linearGradient id="ribbon-grad-hdr" x1="80" y1="126" x2="280" y2="164" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F29B00" /><stop offset="30%" stop-color="#FFC72C" /><stop offset="70%" stop-color="#FFC72C" /><stop offset="100%" stop-color="#E68A00" />
+                    </linearGradient>
+                    <path id="ribbon-curve-hdr" d="M 96 150 Q 180 137 264 150" />
+                  </defs>
+                  <path d="M 180 10 C 236 10 278 24 294 42 C 330 48 346 66 346 92 C 346 118 330 135 294 141 C 272 158 228 175 180 194 C 132 175 88 158 66 141 C 30 135 14 118 14 92 C 14 66 30 48 66 42 C 82 24 124 10 180 10 Z" fill="url(#shield-bg-hdr)" stroke="#D81919" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M 180 14.5 C 233 14.5 273 27.5 289 45 C 324 50.5 340 67.5 340 92 C 340 116.5 324 132.5 289 138 C 268 154 226 170 180 189 C 134 170 92 154 71 138 C 36 132.5 20 116.5 20 92 C 20 67.5 36 50.5 71 45 C 87 27.5 127 14.5 180 14.5 Z" fill="none" stroke="#F4EFE6" stroke-width="1.6" stroke-opacity="0.88" />
+                  <path d="M 180 18.5 C 230 18.5 268 31 284 48 C 318 53 335 69 335 92 C 335 115 318 130 284 135 C 264 150 223 165.5 180 184 C 137 165.5 96 150 76 135 C 42 130 25 115 25 92 C 25 69 42 53 76 48 C 92 31 130 18.5 180 18.5 Z" fill="none" stroke="#FFB800" stroke-width="1.3" stroke-opacity="0.85" />
+                  <path d="M 86 35 L 89.2 41.5 L 96.4 42.5 L 91.2 47.6 L 92.4 54.7 L 86 51.3 L 79.6 54.7 L 80.8 47.6 L 75.6 42.5 L 82.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                  <path d="M 274 35 L 277.2 41.5 L 284.4 42.5 L 279.2 47.6 L 280.4 54.7 L 274 51.3 L 267.6 54.7 L 268.8 47.6 L 263.6 42.5 L 270.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                  <text x="180" y="53" text-anchor="middle" fill="#111114" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3" transform="translate(0, 2)">SUPER</text>
+                  <text x="180" y="53" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3">SUPER</text>
+                  <text x="180" y="119" text-anchor="middle" fill="#070709" stroke="#070709" stroke-width="10" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5" transform="translate(0, 4)">MARIO</text>
+                  <text x="180" y="119" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                  <text x="180" y="119" text-anchor="middle" fill="url(#mario-grad-hdr)" stroke="#7A0404" stroke-width="1.2" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                  <path d="M 96 138 L 62 145 L 73 156 L 61 167 L 98 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 264 138 L 298 145 L 287 156 L 299 167 L 262 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 88 134 Q 180 119 272 134 L 267 161 Q 180 146 93 161 Z" fill="url(#ribbon-grad-hdr)" stroke="#09090B" stroke-width="2.4" stroke-linejoin="round" />
+                  <text fill="#111114" font-family="Oswald, sans-serif" font-weight="800" font-size="21.5" letter-spacing="2.4"><textPath href="#ribbon-curve-hdr" startOffset="50%" text-anchor="middle">LANCHES</textPath></text>
+                  <g transform="translate(180, 169)" fill="none" stroke="#FFB800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M -11 -2 C -11 -8 11 -8 11 -2 Z" /><line x1="-12" y1="1.5" x2="12" y2="1.5" /><path d="M -11 4.5 L -5 6.5 L 0 4.5 L 5 6.5 L 11 4.5" /><path d="M -10 8.5 H 10 C 10 11.5 -10 11.5 -10 8.5 Z" />
+                  </g>
+                  <path d="M 155 168 L 156.5 171 L 159.5 172.5 L 156.5 174 L 155 177 L 153.5 174 L 150.5 172.5 L 153.5 171 Z" fill="#FFB800" />
+                  <path d="M 205 168 L 206.5 171 L 209.5 172.5 L 206.5 174 L 205 177 L 203.5 174 L 200.5 172.5 L 203.5 171 Z" fill="#FFB800" />
+                </svg>
+              </span>
+            </a>
+
+            <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6">
+              <a href="#cardapio" class="nav-underline text-sm font-medium text-[#F5F5F7]/85 hover:text-white transition-colors whitespace-nowrap shrink-0">Cardápio</a>
+              <a href="#sobre" class="nav-underline text-sm font-medium text-[#F5F5F7]/85 hover:text-white transition-colors whitespace-nowrap shrink-0">Sobre</a>
+              <a href="#avaliacoes" class="nav-underline text-sm font-medium text-[#F5F5F7]/85 hover:text-white transition-colors whitespace-nowrap shrink-0">Avaliações</a>
+              <a href="#faq" class="nav-underline text-sm font-medium text-[#F5F5F7]/85 hover:text-white transition-colors whitespace-nowrap shrink-0">FAQ</a>
+              <a href="#localizacao" class="nav-underline text-sm font-medium text-[#F5F5F7]/85 hover:text-white transition-colors whitespace-nowrap shrink-0">Localização</a>
+            </nav>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect hidden sm:inline-flex items-center gap-2 bg-[#E11D2A] hover:bg-[#c81622] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all whitespace-nowrap shrink-0">
+                <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16.002c0 2.353.615 4.651 1.783 6.678L2.567 29.55l7.037-1.845a13.28 13.28 0 0 0 6.398 1.632h.005c7.36 0 13.33-5.973 13.333-13.334.002-3.562-1.384-6.911-3.902-9.431a13.25 13.25 0 0 0-9.436-3.905zm7.766 18.926c-.325.915-1.91 1.751-2.642 1.862-.674.1-1.525.142-2.46-.155-.568-.18-1.298-.421-2.23-.823-3.924-1.693-6.486-5.643-6.682-5.905-.196-.261-1.594-2.121-1.594-4.045 0-1.925 1.008-2.871 1.366-3.262.358-.391.782-.489 1.043-.489s.521.003.749.014c.24.012.563-.091.88.671.326.782 1.108 2.707 1.205 2.903.098.195.163.423.033.684-.13.261-.195.424-.391.652-.195.228-.411.51-.587.684-.196.195-.4.407-.172.798.229.391 1.015 1.674 2.18 2.712 1.497 1.334 2.76 1.748 3.151 1.943.391.196.619.163.847-.098.228-.261.978-1.14 1.239-1.531.261-.391.521-.326.879-.195.359.13 2.281 1.076 2.672 1.271.391.196.652.293.749.456.098.163.098.945-.227 1.86z" /></svg>
+                <span>Pedir Agora</span>
+              </a>
+
+              <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-[#16161A] text-[#F5F5F7] hover:text-white transition-colors">
+                <svg id="mobile-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                <svg id="mobile-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="mobile-menu-drawer" class="md:hidden overflow-hidden transition-all duration-300 ease-out bg-[#0E0E10] border-b border-white/10 max-h-0 opacity-0 border-b-0">
+            <nav aria-label="Menu mobile" class="px-4 py-4 flex flex-col gap-2">
+              <a href="#cardapio" class="mobile-nav-link py-2.5 px-3 rounded-lg text-sm font-medium text-[#F5F5F7]/90 hover:bg-[#16161A] hover:text-[#FFB800]">Cardápio</a>
+              <a href="#sobre" class="mobile-nav-link py-2.5 px-3 rounded-lg text-sm font-medium text-[#F5F5F7]/90 hover:bg-[#16161A] hover:text-[#FFB800]">Sobre</a>
+              <a href="#avaliacoes" class="mobile-nav-link py-2.5 px-3 rounded-lg text-sm font-medium text-[#F5F5F7]/90 hover:bg-[#16161A] hover:text-[#FFB800]">Avaliações</a>
+              <a href="#faq" class="mobile-nav-link py-2.5 px-3 rounded-lg text-sm font-medium text-[#F5F5F7]/90 hover:bg-[#16161A] hover:text-[#FFB800]">FAQ</a>
+              <a href="#localizacao" class="mobile-nav-link py-2.5 px-3 rounded-lg text-sm font-medium text-[#F5F5F7]/90 hover:bg-[#16161A] hover:text-[#FFB800]">Localização</a>
+              <a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-2 bg-[#E11D2A] text-white text-sm font-semibold py-2.5 px-4 rounded-lg">
+                <span>Pedir Agora no WhatsApp</span>
+              </a>
+            </nav>
+          </div>
+        </header>
+
+        <main>
+          <section id="inicio" class="relative pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+              <img src="./images/hero_grill_backdrop_1797517776700.jpg" alt="" class="w-full h-full object-cover opacity-22 transition-transform duration-300 ease-out" style="transform: scale(1.06);" />
+              <div class="absolute inset-0 bg-gradient-to-b from-[#0E0E10]/78 via-[#0E0E10]/60 to-[#0E0E10]/75"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-[#0E0E10]/85 via-[#0E0E10]/55 to-transparent"></div>
+            </div>
+
+            <canvas id="ember-hero" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[2] w-full h-full"></canvas>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 scroll-parallax-slow">
+                  <div class="hero-stagger hero-stagger-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium text-[#FFB800]">
+                    <span>Pedreira, Belém - PA</span><span aria-hidden="true" class="text-white/30">·</span><span class="text-[#F5F5F7]/85">Abre todos os dias às 19:30</span>
+                  </div>
+                  <h1 class="hero-stagger hero-stagger-2 font-display font-bold text-[#F5F5F7] tracking-tight leading-[1.04]" style="font-size: clamp(2.45rem, 4.4vw, 3.85rem); text-wrap: balance;">
+                    Hambúrguer artesanal e <span class="text-[#FFB800]">maionese caseira</span> que conquistaram a Pedreira.
+                  </h1>
+                  <p class="hero-stagger hero-stagger-3 text-base sm:text-lg text-[#F5F5F7]/78 leading-relaxed max-w-xl">
+                    Carne suculenta preparada na hora, pão macio selado na chapa e o melhor custo-benefício do bairro, com lanches de <strong class="text-white font-semibold">R$ 20 a R$ 40</strong> por pessoa.
+                  </p>
+                  <div class="hero-stagger hero-stagger-4 flex flex-wrap items-center gap-x-5 gap-y-2 py-2 border-y border-white/10 text-sm">
+                    <div class="inline-flex items-center gap-1.5 font-semibold text-white">
+                      <svg class="w-4 h-4 text-[#FFB800] fill-[#FFB800]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <span class="font-mono-num">4,5</span><span class="text-[#F5F5F7]/75 font-normal">no Google</span>
+                    </div>
+                    <span aria-hidden="true" class="text-white/25">·</span>
+                    <span class="text-[#F5F5F7]/80"><strong class="font-mono-num text-white">129</strong> avaliações reais</span>
+                    <span aria-hidden="true" class="text-white/25">·</span>
+                    <span class="text-[#F5F5F7]/80">Entrega, Retirada ou Local</span>
+                  </div>
+                  <div class="hero-stagger hero-stagger-5 flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect inline-flex items-center justify-center gap-2.5 bg-[#E11D2A] hover:bg-[#c81622] active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all shadow-[0_12px_32px_rgba(225,29,42,0.35)] whitespace-nowrap shrink-0">
+                      <svg viewBox="0 0 32 32" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16.002c0 2.353.615 4.651 1.783 6.678L2.567 29.55l7.037-1.845a13.28 13.28 0 0 0 6.398 1.632h.005c7.36 0 13.33-5.973 13.333-13.334.002-3.562-1.384-6.911-3.902-9.431a13.25 13.25 0 0 0-9.436-3.905zm7.766 18.926c-.325.915-1.91 1.751-2.642 1.862-.674.1-1.525.142-2.46-.155-.568-.18-1.298-.421-2.23-.823-3.924-1.693-6.486-5.643-6.682-5.905-.196-.261-1.594-2.121-1.594-4.045 0-1.925 1.008-2.871 1.366-3.262.358-.391.782-.489 1.043-.489s.521.003.749.014c.24.012.563-.091.88.671.326.782 1.108 2.707 1.205 2.903.098.195.163.423.033.684-.13.261-.195.424-.391.652-.195.228-.411.51-.587.684-.196.195-.4.407-.172.798.229.391 1.015 1.674 2.18 2.712 1.497 1.334 2.76 1.748 3.151 1.943.391.196.619.163.847-.098.228-.261.978-1.14 1.239-1.531.261-.391.521-.326.879-.195.359.13 2.281 1.076 2.672 1.271.391.196.652.293.749.456.098.163.098.945-.227 1.86z" /></svg>
+                      <span>Pedir no WhatsApp</span>
+                    </a>
+                    <a href="#cardapio" class="inline-flex items-center justify-center gap-2 bg-[#16161A] hover:bg-[#1f1f25] border border-white/15 hover:border-[#FFB800]/60 active:scale-[0.98] text-[#F5F5F7] font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all whitespace-nowrap shrink-0">
+                      <span>Ver Cardápio</span>
+                      <svg class="w-4 h-4 text-[#FFB800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6 hero-stagger hero-stagger-3">
+                  <div class="scroll-parallax-photo relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/12 bg-[#16161A] shadow-[0_28px_70px_rgba(0,0,0,0.68)]">
+                    <img src="./images/burger_artesanal_classico_1797517775635.jpg" alt="Hambúrguer artesanal Super Mario Lanche com cheddar derretido e maionese caseira" class="w-full h-full object-cover" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                      <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-[#FFB800]">Especialidade da Casa</p>
+                        <p class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Super Artesanal com Maionese Caseira</p>
+                      </div>
+                      <span class="font-mono-num text-base sm:text-lg font-bold text-[#FFB800] whitespace-nowrap shrink-0">R$ 24,00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-10 hidden sm:flex justify-center hero-stagger hero-stagger-5">
+                <a href="#cardapio" aria-label="Rolar para o cardápio" class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[#F5F5F7]/55 hover:text-[#FFB800] transition-colors">
+                  <span>Role para explorar</span>
+                  <svg class="w-4 h-4 animate-scroll-cue text-[#FFB800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div aria-label="Destaques Super Mario Lanche" class="marquee-wrapper bg-[#FFB800] border-y border-[#0E0E10]/15 py-3 overflow-hidden select-none">
+            <div class="animate-marquee">
+              <div class="flex items-center gap-6 pr-6">
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">HAMBÚRGUER ARTESANAL</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">MAIONESE CASEIRA</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">ABRE ÀS 19:30</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">PEDREIRA, BELÉM</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">R$ 20 A R$ 40</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">ENTREGA SEM CONTATO</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">RETIRADA NA PORTA</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+              </div>
+              <div class="flex items-center gap-6 pr-6">
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">HAMBÚRGUER ARTESANAL</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">MAIONESE CASEIRA</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">ABRE ÀS 19:30</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">PEDREIRA, BELÉM</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">R$ 20 A R$ 40</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">ENTREGA SEM CONTATO</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-[#0E0E10]">RETIRADA NA PORTA</span><span class="text-[#0E0E10]/60 font-bold">•</span>
+              </div>
+            </div>
+          </div>
+
+          <section id="cardapio" data-reveal="0.04" class="reveal-section scroll-mt-20 py-20 sm:py-24 border-t border-white/8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+                <div class="max-w-xl">
+                  <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Cardápio da Casa · R$ 20 a R$ 40 por pessoa</p>
+                  <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#F5F5F7] tracking-tight" style="text-wrap: balance;">Os mais pedidos da Pedreira, feitos na hora</h2>
+                </div>
+                <div role="tablist" aria-label="Filtrar cardápio por categoria" class="flex items-center gap-1 p-1.5 bg-[#16161A] border border-white/10 rounded-xl self-start lg:self-auto max-w-full overflow-x-auto">
+                  <button type="button" role="tab" data-category="todos" aria-selected="true" class="menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 bg-[#E11D2A] text-white">Todos</button>
+                  <button type="button" role="tab" data-category="artesanais" aria-selected="false" class="menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-[#F5F5F7]/70 hover:text-white hover:bg-white/5">Artesanais</button>
+                  <button type="button" role="tab" data-category="especiais" aria-selected="false" class="menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-[#F5F5F7]/70 hover:text-white hover:bg-white/5">Especiais</button>
+                  <button type="button" role="tab" data-category="combos" aria-selected="false" class="menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-[#F5F5F7]/70 hover:text-white hover:bg-white/5">Combos</button>
+                  <button type="button" role="tab" data-category="porcoes" aria-selected="false" class="menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-[#F5F5F7]/70 hover:text-white hover:bg-white/5">Porções & Molhos</button>
+                </div>
+              </div>
+              <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+            </div>
+          </section>
+
+          <section id="sobre" data-reveal="0.12" class="reveal-section scroll-mt-20 py-20 sm:py-24 border-t border-white/8 bg-[#121216]/75">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+                <div class="lg:col-span-5 flex flex-col reveal-left">
+                  <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-[#16161A] flex-1 min-h-[320px]">
+                    <img src="./images/maionese_caseira_artesanal_1797517777442.jpg" alt="Tigela de maionese caseira temperada com ervas frescas ao lado de hambúrguer artesanal" loading="lazy" class="w-full h-full object-cover" />
+                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                      <p class="text-xs uppercase tracking-wider text-[#FFB800] font-semibold">O Segredo da Casa</p>
+                      <p class="font-display text-2xl font-bold text-white mt-0.5">Maionese Caseira Fresca Todo Dia</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 flex flex-col justify-center reveal-right">
+                  <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Por que escolher o Super Mario Lanche</p>
+                  <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#F5F5F7] tracking-tight" style="text-wrap: balance;">Tradição de bairro com padrão artesanal em cada mordida</h2>
+                  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div style="transition-delay: 0ms;" class="reveal-item p-5 rounded-2xl bg-[#16161A] border border-white/8 hover:border-[#FFB800]/40 transition-colors">
+                      <span class="font-mono-num text-sm font-semibold text-[#FFB800]">01.</span>
+                      <h3 class="mt-1.5 font-display text-xl font-semibold text-white tracking-tight">Maionese Caseira Exclusiva</h3>
+                      <p class="mt-2 text-sm text-[#F5F5F7]/70 leading-relaxed">Preparada diariamente com ervas frescas e tempero da casa. O ingrediente mais elogiado nas avaliações da Pedreira.</p>
+                    </div>
+                    <div style="transition-delay: 90ms;" class="reveal-item p-5 rounded-2xl bg-[#16161A] border border-white/8 hover:border-[#FFB800]/40 transition-colors">
+                      <span class="font-mono-num text-sm font-semibold text-[#FFB800]">02.</span>
+                      <h3 class="mt-1.5 font-display text-xl font-semibold text-white tracking-tight">Melhor Custo-Benefício (R$ 20 – R$ 40)</h3>
+                      <p class="mt-2 text-sm text-[#F5F5F7]/70 leading-relaxed">Lanches caprichados e bem servidos sem pesar no bolso — qualidade artesanal com preço acessível de verdade.</p>
+                    </div>
+                    <div style="transition-delay: 180ms;" class="reveal-item p-5 rounded-2xl bg-[#16161A] border border-white/8 hover:border-[#FFB800]/40 transition-colors">
+                      <span class="font-mono-num text-sm font-semibold text-[#FFB800]">03.</span>
+                      <h3 class="mt-1.5 font-display text-xl font-semibold text-white tracking-tight">Feito na Hora a Partir das 19:30</h3>
+                      <p class="mt-2 text-sm text-[#F5F5F7]/70 leading-relaxed">Todos os dias acendemos a chapa às 19:30 para entregar carne suculenta, queijo derretido e pão selado crocante.</p>
+                    </div>
+                    <div style="transition-delay: 270ms;" class="reveal-item p-5 rounded-2xl bg-[#16161A] border border-white/8 hover:border-[#FFB800]/40 transition-colors">
+                      <span class="font-mono-num text-sm font-semibold text-[#FFB800]">04.</span>
+                      <h3 class="mt-1.5 font-display text-xl font-semibold text-white tracking-tight">Do Seu Jeito: Local, Retirada ou Entrega</h3>
+                      <p class="mt-2 text-sm text-[#F5F5F7]/70 leading-relaxed">Escolha entre refeição no local na Tv. Angustura, retirada rápida na porta ou entrega sem contato em Belém.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="avaliacoes" class="reveal-section scroll-mt-20 py-20 sm:py-24 border-t border-white/8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+                <div class="max-w-xl reveal-left">
+                  <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Prova Social · Google Avaliações</p>
+                  <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#F5F5F7] tracking-tight" style="text-wrap: balance;">Quem prova na Pedreira recomenda</h2>
+                </div>
+                <div id="reviews-counter-box" class="reveal-right flex items-center gap-8 bg-[#16161A]/90 border border-white/10 rounded-2xl px-6 py-4 self-start md:self-auto shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-colors duration-500">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span id="animated-rating" class="font-mono-num text-3xl sm:text-4xl font-bold text-[#FFB800]">0,0</span>
+                      <svg class="w-6 h-6 text-[#FFB800] fill-[#FFB800]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="text-xs text-[#F5F5F7]/65 mt-0.5">Nota média no Google</p>
+                  </div>
+                  <div class="h-10 w-px bg-white/10" aria-hidden="true"></div>
+                  <div>
+                    <span id="animated-review-count" class="font-mono-num text-3xl sm:text-4xl font-bold text-white block">0</span>
+                    <p class="text-xs text-[#F5F5F7]/65 mt-0.5">Avaliações verificadas</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article style="transition-delay: 0ms;" class="reveal-item bg-[#16161A]/90 border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#FFB800]/35 hover:-translate-y-1 transition-all duration-300">
+                  <div>
+                    <div class="flex items-center gap-1 text-[#FFB800]" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote class="mt-4 text-base text-[#F5F5F7]/90 leading-relaxed">“Lanche ótimo, maionese caseira muito saborosa, uma delícia! Sempre que bate a fome à noite é minha primeira opção na Angustura.”</blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-white/8"><p class="text-sm font-semibold text-white">Carlos Eduardo S.</p><p class="text-xs text-[#F5F5F7]/55 mt-0.5">Cliente local · Pedreira, Belém</p></div>
+                </article>
+                <article style="transition-delay: 110ms;" class="reveal-item bg-[#16161A]/90 border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#FFB800]/35 hover:-translate-y-1 transition-all duration-300">
+                  <div>
+                    <div class="flex items-center gap-1 text-[#FFB800]" aria-label="5 de 5 estrelas">★★★★★</div>
+                    <blockquote class="mt-4 text-base text-[#F5F5F7]/90 leading-relaxed">“Bom lugar, preços acessíveis. O X-Tudo vem super recheado e chega quentinho. Melhor custo-benefício entre R$ 20 e R$ 40 na região.”</blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-white/8"><p class="text-sm font-semibold text-white">Mariana Oliveira</p><p class="text-xs text-[#F5F5F7]/55 mt-0.5">Pedido via entrega sem contato</p></div>
+                </article>
+                <article style="transition-delay: 220ms;" class="reveal-item bg-[#16161A]/90 border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#FFB800]/35 hover:-translate-y-1 transition-all duration-300">
+                  <div>
+                    <div class="flex items-center gap-1 text-[#FFB800]" aria-label="4 de 5 estrelas">★★★★<span class="text-white/20">★</span></div>
+                    <blockquote class="mt-4 text-base text-[#F5F5F7]/90 leading-relaxed">“Atendimento ágil a partir das 19:30, pão macio, carne no ponto certo e aquela maionese verde caseira que faz toda a diferença.”</blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-white/8"><p class="text-sm font-semibold text-white">Rafael Mendes</p><p class="text-xs text-[#F5F5F7]/55 mt-0.5">Retirada na porta · Google Maps</p></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq" data-reveal="0.1" class="reveal-section scroll-mt-20 py-20 sm:py-24 border-t border-white/8 bg-[#121216]/75">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Perguntas Frequentes</p>
+                <h2 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#F5F5F7] tracking-tight" style="text-wrap: balance;">Tire suas dúvidas antes de pedir</h2>
+              </div>
+              <div id="faq-list" class="space-y-3"></div>
+            </div>
+          </section>
+
+          <section id="falar-com-empresa" data-reveal="0.12" class="reveal-section scroll-mt-20 py-16 sm:py-24 border-t border-white/8 bg-[#121216]/75">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="reveal-scale relative overflow-hidden rounded-3xl border border-[#FFB800]/30 bg-gradient-to-br from-[#1A1416] via-[#141418] to-[#1A120E] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-70" style="background: radial-gradient(circle at 50% 100%, rgba(225,29,42,0.22) 0%, rgba(255,184,0,0.08) 45%, transparent 72%);"></div>
+                <div class="relative z-10 max-w-2xl mx-auto">
+                  <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Atendimento Rápido · Abre todos os dias às 19:30</p>
+                  <h2 class="mt-3 font-display text-3xl sm:text-5xl font-bold text-white tracking-tight" style="text-wrap: balance;">Pronto para pedir seu lanche artesanal hoje?</h2>
+                  <p class="mt-4 text-base sm:text-lg text-[#F5F5F7]/78 leading-relaxed">
+                    Fale direto com a nossa equipe na Tv. Angustura, 1030 e garanta seu hambúrguer com maionese caseira para entrega sem contato, retirada ou consumo no local.
+                  </p>
+                  <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                    <a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect inline-flex items-center justify-center gap-2.5 bg-[#E11D2A] hover:bg-[#c81622] active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-7 py-4 rounded-xl transition-all shadow-[0_14px_34px_rgba(225,29,42,0.4)] whitespace-nowrap shrink-0">
+                      <svg viewBox="0 0 32 32" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16.002c0 2.353.615 4.651 1.783 6.678L2.567 29.55l7.037-1.845a13.28 13.28 0 0 0 6.398 1.632h.005c7.36 0 13.33-5.973 13.333-13.334.002-3.562-1.384-6.911-3.902-9.431a13.25 13.25 0 0 0-9.436-3.905zm7.766 18.926c-.325.915-1.91 1.751-2.642 1.862-.674.1-1.525.142-2.46-.155-.568-.18-1.298-.421-2.23-.823-3.924-1.693-6.486-5.643-6.682-5.905-.196-.261-1.594-2.121-1.594-4.045 0-1.925 1.008-2.871 1.366-3.262.358-.391.782-.489 1.043-.489s.521.003.749.014c.24.012.563-.091.88.671.326.782 1.108 2.707 1.205 2.903.098.195.163.423.033.684-.13.261-.195.424-.391.652-.195.228-.411.51-.587.684-.196.195-.4.407-.172.798.229.391 1.015 1.674 2.18 2.712 1.497 1.334 2.76 1.748 3.151 1.943.391.196.619.163.847-.098.228-.261.978-1.14 1.239-1.531.261-.391.521-.326.879-.195.359.13 2.281 1.076 2.672 1.271.391.196.652.293.749.456.098.163.098.945-.227 1.86z" /></svg>
+                      <span>Falar com a Empresa no WhatsApp</span>
+                    </a>
+                    <a href="#cardapio" class="inline-flex items-center justify-center gap-2 bg-[#0E0E10]/85 hover:bg-[#1C1C22] border border-white/15 hover:border-[#FFB800]/60 text-[#F5F5F7] font-semibold text-sm sm:text-base px-6 py-4 rounded-xl transition-all whitespace-nowrap shrink-0">
+                      <span>Ver Cardápio</span>
+                      <svg class="w-4 h-4 text-[#FFB800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="localizacao" data-reveal="0.12" class="reveal-section scroll-mt-20 py-20 sm:py-24 border-t border-white/8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                <div class="lg:col-span-5 reveal-left bg-[#16161A]/95 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-8">
+                  <div>
+                    <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#FFB800] uppercase">Onde Estamos & Horário</p>
+                    <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" style="text-wrap: balance;">Venha buscar ou peça direto da Tv. Angustura</h2>
+                    <dl class="mt-7 space-y-5 text-sm">
+                      <div class="flex items-start gap-3.5">
+                        <svg class="w-5 h-5 text-[#E11D2A] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <div><dt class="font-semibold text-white">Endereço</dt><dd class="text-[#F5F5F7]/75 mt-0.5">Tv. Angustura, 1030 - Pedreira, Belém - PA, 66080-180</dd></div>
+                      </div>
+                      <div class="flex items-start gap-3.5">
+                        <svg class="w-5 h-5 text-[#FFB800] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <div><dt class="font-semibold text-white">Horário de Funcionamento</dt><dd class="text-[#F5F5F7]/75 mt-0.5">Abre todos os dias às 19:30</dd></div>
+                      </div>
+                      <div class="flex items-start gap-3.5">
+                        <svg class="w-5 h-5 text-[#FFB800] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <div>
+                          <dt class="font-semibold text-white">WhatsApp e Telefone</dt>
+                          <dd class="mt-0.5"><a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" class="font-mono-num text-[#F5F5F7]/85 hover:text-[#FFB800] transition-colors">(91) 98113-1935</a></dd>
+                        </div>
+                      </div>
+                    </dl>
+                    <p class="mt-6 pt-5 border-t border-white/8 text-xs text-[#F5F5F7]/65">Modalidades: Refeição no local · Retirada na porta · Entrega sem contato</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tv.+Angustura,+1030+-+Pedreira,+Belém+-+PA,+66080-180" target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect flex-1 inline-flex items-center justify-center gap-2 bg-[#FFB800] hover:bg-[#ffc62e] text-[#0E0E10] font-semibold text-sm py-3 px-4 rounded-xl transition-all whitespace-nowrap">
+                      <span>Traçar Rota no Google Maps</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 reveal-right rounded-2xl overflow-hidden border border-white/10 bg-[#16161A] min-h-[340px] lg:min-h-[420px]">
+                  <iframe title="Mapa de localização da Super Mario Lanche na Pedreira, Belém - PA" src="https://maps.google.com/maps?q=Tv.%20Angustura,%201030%20-%20Pedreira,%20Bel%C3%A9m%20-%20PA,%2066080-180&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full min-h-[340px] border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"></iframe>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="border-t border-white/10 bg-[#0B0B0D]/95 py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/8">
+              <div class="md:col-span-5 space-y-3">
+                <span class="inline-flex items-center select-none shrink-0" aria-label="Super Mario Lanches">
+                  <svg width="176" height="100" viewBox="0 0 360 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Super Mario Lanches" class="block overflow-visible drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">
+                    <defs>
+                      <linearGradient id="shield-bg-ftr" x1="180" y1="10" x2="180" y2="195" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#161618" /><stop offset="100%" stop-color="#09090B" />
+                      </linearGradient>
+                      <linearGradient id="mario-grad-ftr" x1="180" y1="54" x2="180" y2="122" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F5281F" /><stop offset="55%" stop-color="#D81212" /><stop offset="100%" stop-color="#9C0909" />
+                      </linearGradient>
+                      <linearGradient id="ribbon-grad-ftr" x1="80" y1="126" x2="280" y2="164" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F29B00" /><stop offset="30%" stop-color="#FFC72C" /><stop offset="70%" stop-color="#FFC72C" /><stop offset="100%" stop-color="#E68A00" />
+                      </linearGradient>
+                      <path id="ribbon-curve-ftr" d="M 96 150 Q 180 137 264 150" />
+                    </defs>
+                    <path d="M 180 10 C 236 10 278 24 294 42 C 330 48 346 66 346 92 C 346 118 330 135 294 141 C 272 158 228 175 180 194 C 132 175 88 158 66 141 C 30 135 14 118 14 92 C 14 66 30 48 66 42 C 82 24 124 10 180 10 Z" fill="url(#shield-bg-ftr)" stroke="#D81919" stroke-width="4.5" stroke-linejoin="round" />
+                    <path d="M 180 14.5 C 233 14.5 273 27.5 289 45 C 324 50.5 340 67.5 340 92 C 340 116.5 324 132.5 289 138 C 268 154 226 170 180 189 C 134 170 92 154 71 138 C 36 132.5 20 116.5 20 92 C 20 67.5 36 50.5 71 45 C 87 27.5 127 14.5 180 14.5 Z" fill="none" stroke="#F4EFE6" stroke-width="1.6" stroke-opacity="0.88" />
+                    <path d="M 180 18.5 C 230 18.5 268 31 284 48 C 318 53 335 69 335 92 C 335 115 318 130 284 135 C 264 150 223 165.5 180 184 C 137 165.5 96 150 76 135 C 42 130 25 115 25 92 C 25 69 42 53 76 48 C 92 31 130 18.5 180 18.5 Z" fill="none" stroke="#FFB800" stroke-width="1.3" stroke-opacity="0.85" />
+                    <path d="M 86 35 L 89.2 41.5 L 96.4 42.5 L 91.2 47.6 L 92.4 54.7 L 86 51.3 L 79.6 54.7 L 80.8 47.6 L 75.6 42.5 L 82.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                    <path d="M 274 35 L 277.2 41.5 L 284.4 42.5 L 279.2 47.6 L 280.4 54.7 L 274 51.3 L 267.6 54.7 L 268.8 47.6 L 263.6 42.5 L 270.8 41.5 Z" fill="#FFB800" stroke="#0A0A0C" stroke-width="1" />
+                    <text x="180" y="53" text-anchor="middle" fill="#111114" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3" transform="translate(0, 2)">SUPER</text>
+                    <text x="180" y="53" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, Georgia, serif" font-weight="800" font-size="33" letter-spacing="3">SUPER</text>
+                    <text x="180" y="119" text-anchor="middle" fill="#070709" stroke="#070709" stroke-width="10" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5" transform="translate(0, 4)">MARIO</text>
+                    <text x="180" y="119" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                    <text x="180" y="119" text-anchor="middle" fill="url(#mario-grad-ftr)" stroke="#7A0404" stroke-width="1.2" font-family="Oswald, Impact, sans-serif" font-weight="900" font-size="74" letter-spacing="2.5">MARIO</text>
+                    <path d="M 96 138 L 62 145 L 73 156 L 61 167 L 98 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M 264 138 L 298 145 L 287 156 L 299 167 L 262 159 Z" fill="#D98200" stroke="#09090B" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M 88 134 Q 180 119 272 134 L 267 161 Q 180 146 93 161 Z" fill="url(#ribbon-grad-ftr)" stroke="#09090B" stroke-width="2.4" stroke-linejoin="round" />
+                    <text fill="#111114" font-family="Oswald, sans-serif" font-weight="800" font-size="21.5" letter-spacing="2.4"><textPath href="#ribbon-curve-ftr" startOffset="50%" text-anchor="middle">LANCHES</textPath></text>
+                    <g transform="translate(180, 169)" fill="none" stroke="#FFB800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M -11 -2 C -11 -8 11 -8 11 -2 Z" /><line x1="-12" y1="1.5" x2="12" y2="1.5" /><path d="M -11 4.5 L -5 6.5 L 0 4.5 L 5 6.5 L 11 4.5" /><path d="M -10 8.5 H 10 C 10 11.5 -10 11.5 -10 8.5 Z" />
+                    </g>
+                    <path d="M 155 168 L 156.5 171 L 159.5 172.5 L 156.5 174 L 155 177 L 153.5 174 L 150.5 172.5 L 153.5 171 Z" fill="#FFB800" />
+                    <path d="M 205 168 L 206.5 171 L 209.5 172.5 L 206.5 174 L 205 177 L 203.5 174 L 200.5 172.5 L 203.5 171 Z" fill="#FFB800" />
+                  </svg>
+                </span>
+                <p class="text-sm text-[#F5F5F7]/65 max-w-sm leading-relaxed">Hamburgueria artesanal na Pedreira, Belém - PA. Lanches feitos na hora a partir das 19:30 com nossa famosa maionese caseira.</p>
+              </div>
+              <div class="md:col-span-3 space-y-2.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#FFB800]">Navegação</h3>
+                <ul class="space-y-2 text-sm text-[#F5F5F7]/75">
+                  <li><a href="#cardapio" class="hover:text-white transition-colors">Cardápio</a></li>
+                  <li><a href="#sobre" class="hover:text-white transition-colors">Sobre a Casa</a></li>
+                  <li><a href="#avaliacoes" class="hover:text-white transition-colors">Avaliações</a></li>
+                  <li><a href="#faq" class="hover:text-white transition-colors">Dúvidas (FAQ)</a></li>
+                  <li><a href="#localizacao" class="hover:text-white transition-colors">Localização</a></li>
+                </ul>
+              </div>
+              <div class="md:col-span-4 space-y-2.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#FFB800]">Contato & Redes Sociais</h3>
+                <p class="text-sm text-[#F5F5F7]/75">Tv. Angustura, 1030 - Pedreira, Belém - PA, 66080-180</p>
+                <p class="font-mono-num text-sm text-white">(91) 98113-1935</p>
+                <div class="pt-2 flex items-center gap-3">
+                  <a href="https://www.instagram.com/smariolanches_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#16161A] border border-white/10 text-xs font-medium text-[#F5F5F7]/85 hover:text-[#FFB800] hover:border-[#FFB800]/50 transition-colors">Instagram</a>
+                  <a href="https://www.facebook.com/pages/Super-Mario-Lanches/379315115865929" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#16161A] border border-white/10 text-xs font-medium text-[#F5F5F7]/85 hover:text-[#FFB800] hover:border-[#FFB800]/50 transition-colors">Facebook</a>
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F5F5F7]/50">
+              <p>© 2026 Super Mario Lanche · Belém - PA</p>
+              <p>Abre todos os dias às 19:30 · R$ 20 – R$ 40 por pessoa</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
+        <button id="floating-bag-btn" type="button" class="hidden inline-flex items-center gap-2 bg-[#FFB800] hover:bg-[#ffc62e] text-[#0E0E10] font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform active:scale-95">
+          <span id="floating-bag-count" class="font-mono-num">Sacola (0)</span>
+        </button>
+        <a href="https://wa.me/5591981131935?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20no%20Super%20Mario%20Lanche." target="_blank" rel="noopener noreferrer" aria-label="Fazer pedido pelo WhatsApp" class="animate-float-slow btn-shimmer-effect inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-[0_12px_30px_rgba(37,211,102,0.4)] transition-transform hover:scale-105 active:scale-95">
+          <svg viewBox="0 0 32 32" fill="currentColor" class="w-6 h-6" aria-hidden="true"><path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16.002c0 2.353.615 4.651 1.783 6.678L2.567 29.55l7.037-1.845a13.28 13.28 0 0 0 6.398 1.632h.005c7.36 0 13.33-5.973 13.333-13.334.002-3.562-1.384-6.911-3.902-9.431a13.25 13.25 0 0 0-9.436-3.905zm7.766 18.926c-.325.915-1.91 1.751-2.642 1.862-.674.1-1.525.142-2.46-.155-.568-.18-1.298-.421-2.23-.823-3.924-1.693-6.486-5.643-6.682-5.905-.196-.261-1.594-2.121-1.594-4.045 0-1.925 1.008-2.871 1.366-3.262.358-.391.782-.489 1.043-.489s.521.003.749.014c.24.012.563-.091.88.671.326.782 1.108 2.707 1.205 2.903.098.195.163.423.033.684-.13.261-.195.424-.391.652-.195.228-.411.51-.587.684-.196.195-.4.407-.172.798.229.391 1.015 1.674 2.18 2.712 1.497 1.334 2.76 1.748 3.151 1.943.391.196.619.163.847-.098.228-.261.978-1.14 1.239-1.531.261-.391.521-.326.879-.195.359.13 2.281 1.076 2.672 1.271.391.196.652.293.749.456.098.163.098.945-.227 1.86z" /></svg>
+        </a>
+      </div>
+
+      <div id="order-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70" role="dialog" aria-modal="true" aria-label="Sua sacola de pedido">
+        <div class="w-full max-w-md bg-[#121216] border-l border-white/10 h-full flex flex-col shadow-2xl">
+          <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+            <h2 id="drawer-title" class="font-display text-xl font-bold text-white tracking-tight">Seu Pedido (0)</h2>
+            <button id="drawer-close" type="button" aria-label="Fechar sacola" class="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-[#F5F5F7]/80 hover:text-white hover:bg-white/5">✕</button>
+          </div>
+          <div id="drawer-content" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+          <div id="drawer-footer" class="hidden p-5 border-t border-white/10 bg-[#0E0E10] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-[#F5F5F7]/75">Total estimado</span>
+              <span id="drawer-total" class="font-mono-num text-xl font-bold text-[#FFB800]">R$ 0,00</span>
+            </div>
+            <a id="drawer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect w-full inline-flex items-center justify-center gap-2 bg-[#E11D2A] hover:bg-[#c81622] text-white font-semibold text-sm py-3 px-4 rounded-xl transition-all">
+              <span>Finalizar no WhatsApp</span>
+            </a>
+            <button id="drawer-clear" type="button" class="w-full text-xs text-[#F5F5F7]/55 hover:text-white py-1.5 transition-colors">Limpar sacola</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const WA_BASE = 'https://wa.me/5591981131935';
+        const WA_ICON = '<svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16.002c0 2.353.615 4.651 1.783 6.678L2.567 29.55l7.037-1.845a13.28 13.28 0 0 0 6.398 1.632h.005c7.36 0 13.33-5.973 13.333-13.334.002-3.562-1.384-6.911-3.902-9.431a13.25 13.25 0 0 0-9.436-3.905zm7.766 18.926c-.325.915-1.91 1.751-2.642 1.862-.674.1-1.525.142-2.46-.155-.568-.18-1.298-.421-2.23-.823-3.924-1.693-6.486-5.643-6.682-5.905-.196-.261-1.594-2.121-1.594-4.045 0-1.925 1.008-2.871 1.366-3.262.358-.391.782-.489 1.043-.489s.521.003.749.014c.24.012.563-.091.88.671.326.782 1.108 2.707 1.205 2.903.098.195.163.423.033.684-.13.261-.195.424-.391.652-.195.228-.411.51-.587.684-.196.195-.4.407-.172.798.229.391 1.015 1.674 2.18 2.712 1.497 1.334 2.76 1.748 3.151 1.943.391.196.619.163.847-.098.228-.261.978-1.14 1.239-1.531.261-.391.521-.326.879-.195.359.13 2.281 1.076 2.672 1.271.391.196.652.293.749.456.098.163.098.945-.227 1.86z"/></svg>';
+
+        const MENU_ITEMS = [
+          { id: 'mario-artesanal', name: 'Super Artesanal da Pedreira', category: 'artesanais', categoryLabel: 'Artesanais', description: 'Blend bovino suculento na brasa, cheddar derretido, alface crocante, tomate fresco e generosa maionese caseira temperada no pão brioche selado.', priceLabel: 'R$ 24,00', estimatedPrice: 24, image: './images/burger_artesanal_classico_1797517775635.jpg', highlight: 'Mais pedido', prepTime: '15–20 min' },
+          { id: 'mario-xtudo', name: 'X-Tudo Especial do Mario', category: 'especiais', categoryLabel: 'Especiais', description: 'Nosso clássico completo: carne artesanal alta, bacon defumado crocante, ovo na chapa, queijo duplo, presunto, salada fresca e maionese da casa.', priceLabel: 'R$ 32,00', estimatedPrice: 32, image: './images/burger_xtudo_especial_1797517775873.jpg', highlight: 'Especial da casa', prepTime: '18–25 min' },
+          { id: 'combo-duplo', name: 'Combo Duplo Super Mario', category: 'combos', categoryLabel: 'Combos', description: 'Burger duplo com cheddar cremoso acompanhado de porção individual de batata frita crocante e potinho extra da nossa maionese caseira verde.', priceLabel: 'R$ 38,00', estimatedPrice: 38, image: './images/combo_super_mario_1797517776625.jpg', highlight: 'Melhor custo-benefício', prepTime: '20–25 min' },
+          { id: 'batata-cheddar-bacon', name: 'Batata Suprema Cheddar & Bacon', category: 'porcoes', categoryLabel: 'Porções & Molhos', description: 'Batatas fritas sequinhas por fora e macias por dentro, cobertas com creme de cheddar quente, cubinhos de bacon crocante e maionese artesanal.', priceLabel: 'R$ 28,00', estimatedPrice: 28, image: './images/porcao_batata_cheddar_bacon_1797517775886.jpg', prepTime: '12–18 min' },
+          { id: 'maionese-caseira-pote', name: 'Maionese Caseira do Chef (200ml)', category: 'porcoes', categoryLabel: 'Porções & Molhos', description: 'A estrela que conquistou a Pedreira: textura aveludada, ervas frescas selecionadas, alho suave e tempero secreto preparada fresca todo dia.', priceLabel: 'R$ 10,00', estimatedPrice: 10, image: './images/maionese_caseira_artesanal_1797517777442.jpg', highlight: 'Receita exclusiva', prepTime: 'Pronto na hora' },
+          { id: 'smash-cheddar-house', name: 'Duplo Cheddar & Maionese', category: 'artesanais', categoryLabel: 'Artesanais', description: 'Dois discos prensados com crosta caramelizada na chapa, dobro de cheddar cremoso, cebola roxa e banho de maionese caseira da casa.', priceLabel: 'R$ 29,00', estimatedPrice: 29, image: './images/combo_super_mario_1797517776625.jpg', prepTime: '15–20 min' }
+        ];
+
+        const FAQ_ITEMS = [
+          { id: 'faq-horario', question: 'Qual o horário de funcionamento do Super Mario Lanche?', answer: 'Abrimos todos os dias pontualmente às 19:30, com chapa quente e ingredientes preparados na hora para matar a sua fome à noite na Pedreira.' },
+          { id: 'faq-endereco', question: 'Onde fica o Super Mario Lanche e posso retirar no balcão?', answer: 'Estamos na Tv. Angustura, 1030 - Pedreira, Belém - PA (CEP 66080-180). Você pode fazer sua refeição no local ou pedir pelo WhatsApp e retirar direto na porta.' },
+          { id: 'faq-entrega', question: 'Vocês trabalham com entrega sem contato?', answer: 'Sim! Atendemos com entrega sem contato na região, além das opções de retirada na porta e consumo no local.' },
+          { id: 'faq-preco', question: 'Qual a faixa de preço dos hambúrgueres e combos?', answer: 'Nossos lanches artesanais, X-Tudo e combos ficam entre R$ 20 e R$ 40 por pessoa — porções generosas e excelente custo-benefício na Pedreira.' },
+          { id: 'faq-maionese', question: 'A maionese caseira acompanha os lanches?', answer: 'Sim! Todos os lanches levam a nossa famosa maionese caseira de ervas feita fresca todos os dias, e você também pode pedir potes extras de 200ml no cardápio.' },
+          { id: 'faq-pedido', question: 'Como faço meu pedido pelo WhatsApp?', answer: 'Clique em qualquer botão "Pedir no WhatsApp" no site ou adicione os itens na sacola aqui no cardápio para enviar seu pedido pronto direto para o número (91) 98113-1935.' }
+        ];
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const curtain = document.getElementById('preloader-curtain');
+        const bar = document.getElementById('preloader-bar');
+        const pctEl = document.getElementById('preloader-pct');
+        const heroEl = document.getElementById('inicio');
+        if (reducedMotion) {
+          curtain?.remove();
+          heroEl?.classList.add('hero-ready');
+        } else {
+          const start = performance.now();
+          const dur = 1200;
+          function stepPreloader(now) {
+            const raw = Math.min(Math.max(0, now - start) / dur, 1);
+            const eased = raw < 0.7 ? (raw / 0.7) * 0.82 : 0.82 + ((raw - 0.7) / 0.3) * 0.18;
+            const pct = Math.min(100, Math.round(eased * 100));
+            if (bar) bar.style.width = pct + '%';
+            if (pctEl) pctEl.textContent = String(pct).padStart(2, '0') + '%';
+            if (raw < 1) requestAnimationFrame(stepPreloader);
+            else {
+              setTimeout(() => {
+                curtain?.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                heroEl?.classList.add('hero-ready');
+                setTimeout(() => curtain?.remove(), 680);
+              }, 160);
+            }
+          }
+          requestAnimationFrame(stepPreloader);
+        }
+
+        function initEmbers(canvas, isHero) {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const sprites = [12, 20, 30, 42].map((hue) => {
+            const c = document.createElement('canvas'); c.width = 48; c.height = 48;
+            const sctx = c.getContext('2d');
+            const g = sctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+            g.addColorStop(0, `hsla(${Math.min(hue + 14, 54)},100%,92%,1)`);
+            g.addColorStop(0.18, `hsla(${hue},100%,68%,0.95)`);
+            g.addColorStop(0.48, `hsla(${hue},96%,52%,0.42)`);
+            g.addColorStop(1, `hsla(${hue},90%,40%,0)`);
+            sctx.fillStyle = g; sctx.fillRect(0, 0, 48, 48);
+            return c;
+          });
+          let w = 1200, h = 700, bedGrad = null;
+          function resize() {
+            if (isHero && canvas.parentElement) {
+              const r = canvas.parentElement.getBoundingClientRect();
+              w = Math.max(300, r.width); h = Math.max(320, r.height);
+            } else { w = window.innerWidth; h = window.innerHeight; }
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            bedGrad = ctx.createLinearGradient(0, h * 0.42, 0, h);
+            bedGrad.addColorStop(0, 'rgba(225,29,42,0)');
+            bedGrad.addColorStop(0.65, isHero ? 'rgba(225,29,42,0.14)' : 'rgba(225,29,42,0.06)');
+            bedGrad.addColorStop(1, isHero ? 'rgba(255,115,0,0.24)' : 'rgba(255,115,0,0.14)');
+          }
+          resize();
+          window.addEventListener('resize', resize);
+          const count = isHero ? 50 : 42;
+          const parts = Array.from({ length: count }, () => spawn({}, true));
+          function spawn(p, randY) {
+            p.x = Math.random() * w;
+            p.y = randY ? Math.random() * h : h + 8 + Math.random() * 48;
+            p.vx = (Math.random() - 0.5) * (isHero ? 18 : 14);
+            p.vy = -(isHero ? 26 + Math.random() * 52 : 22 + Math.random() * 42);
+            p.size = isHero ? 14 + Math.random() * 24 : 12 + Math.random() * 19;
+            p.maxLife = 4.5 + Math.random() * 6.5;
+            p.life = randY ? Math.random() * p.maxLife : 0;
+            p.alpha = isHero ? 0.58 + Math.random() * 0.42 : 0.42 + Math.random() * 0.5;
+            p.si = Math.floor(Math.random() * sprites.length);
+            p.sf = 1.2 + Math.random() * 2.2; p.sa = 9 + Math.random() * 18;
+            return p;
+          }
+          function draw(dt, sec) {
+            ctx.clearRect(0, 0, w, h);
+            if (bedGrad) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = bedGrad; ctx.fillRect(0, h * 0.42, w, h * 0.58); }
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < parts.length; i++) {
+              const p = parts[i]; p.life += dt;
+              if (p.life >= p.maxLife || p.y < -30) spawn(p, false);
+              p.x += p.vx * dt + Math.sin(sec * p.sf + i) * p.sa * dt; p.y += p.vy * dt;
+              const lr = p.life / p.maxLife;
+              const fade = lr < 0.14 ? lr / 0.14 : lr > 0.72 ? Math.max(0, (1 - lr) / 0.28) : 1;
+              const a = p.alpha * fade * (0.76 + 0.24 * Math.sin(sec * 9 + i * 2.1));
+              if (a <= 0.01) continue;
+              ctx.globalAlpha = Math.min(1, a);
+              ctx.drawImage(sprites[p.si], p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+            }
+            ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+          }
+          if (reducedMotion) { draw(0, 1); return; }
+          let last = performance.now(); const t0 = last;
+          function loop(now) {
+            if (!document.hidden && now - last >= 33) { draw(Math.min((now - last) / 1000, 0.08), (now - t0) / 1000); last = now; }
+            requestAnimationFrame(loop);
+          }
+          requestAnimationFrame(loop);
+        }
+        initEmbers(document.getElementById('ember-page'), false);
+        initEmbers(document.getElementById('ember-hero'), true);
+
+        const header = document.getElementById('site-header');
+        const logoSvg = document.getElementById('header-logo-svg');
+        const progressEl = document.getElementById('scroll-progress');
+        let rafScroll = 0;
+        function updateScroll() {
+          rafScroll = 0;
+          const y = window.scrollY || 0;
+          document.documentElement.style.setProperty('--scroll-y', String(y));
+          const docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          if (docH > 0 && progressEl) progressEl.style.width = Math.min(100, Math.max(0, (y / docH) * 100)) + '%';
+          const scrolled = y > 24;
+          header?.classList.toggle('bg-[#0E0E10]/96', scrolled);
+          header?.classList.toggle('bg-[#0E0E10]/85', !scrolled);
+          header?.classList.toggle('py-2', scrolled);
+          header?.classList.toggle('py-2.5', !scrolled);
+          if (logoSvg) {
+            logoSvg.setAttribute('width', scrolled ? '98' : '118');
+            logoSvg.setAttribute('height', scrolled ? '56' : '67');
+          }
+        }
+        window.addEventListener('scroll', () => { if (!rafScroll) rafScroll = requestAnimationFrame(updateScroll); }, { passive: true });
+        updateScroll();
+
+        const mobBtn = document.getElementById('mobile-menu-toggle');
+        const mobDrawer = document.getElementById('mobile-menu-drawer');
+        const iconOpen = document.getElementById('mobile-icon-open');
+        const iconClose = document.getElementById('mobile-icon-close');
+        let mobOpen = false;
+        function setMobMenu(open) {
+          mobOpen = open;
+          mobBtn?.setAttribute('aria-expanded', String(open));
+          iconOpen?.classList.toggle('hidden', open);
+          iconClose?.classList.toggle('hidden', !open);
+          mobDrawer?.classList.toggle('max-h-80', open);
+          mobDrawer?.classList.toggle('opacity-100', open);
+          mobDrawer?.classList.toggle('max-h-0', !open);
+          mobDrawer?.classList.toggle('opacity-0', !open);
+        }
+        mobBtn?.addEventListener('click', () => setMobMenu(!mobOpen));
+        document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => setMobMenu(false)));
+
+        document.querySelectorAll('.reveal-section[data-reveal]').forEach((sec) => {
+          const threshold = parseFloat(sec.getAttribute('data-reveal') || '0.12');
+          if (reducedMotion) { sec.classList.add('is-visible'); return; }
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { sec.classList.add('is-visible'); io.disconnect(); } });
+          }, { threshold, rootMargin: '0px 0px -24px 0px' });
+          io.observe(sec);
+        });
+
+        const revSec = document.getElementById('avaliacoes');
+        const revBox = document.getElementById('reviews-counter-box');
+        const ratingEl = document.getElementById('animated-rating');
+        const countEl = document.getElementById('animated-review-count');
+        let revSecVisible = false, counterBoxVisible = false, counterRunning = false, counterRaf = 0;
+
+        function animateCounter(el, target, dec, dur) {
+          if (reducedMotion) { el.textContent = target.toFixed(dec).replace('.', ','); return; }
+          const t0 = performance.now();
+          function tick(now) {
+            const elapsed = Math.max(0, now - t0);
+            const p = Math.max(0, Math.min(elapsed / dur, 1));
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.max(0, target * eased).toFixed(dec).replace('.', ',');
+            if (p < 1) counterRaf = requestAnimationFrame(tick);
+            else el.textContent = target.toFixed(dec).replace('.', ',');
+          }
+          requestAnimationFrame(tick);
+        }
+        function syncCounters() {
+          if (counterBoxVisible && !counterRunning) {
+            counterRunning = true;
+            revBox?.classList.add('border-[#FFB800]/50');
+            animateCounter(ratingEl, 4.5, 1, 1850);
+            animateCounter(countEl, 129, 0, 2000);
+          } else if (!revSecVisible && counterRunning) {
+            counterRunning = false;
+            cancelAnimationFrame(counterRaf);
+            revBox?.classList.remove('border-[#FFB800]/50');
+            if (ratingEl) ratingEl.textContent = '0,0';
+            if (countEl) countEl.textContent = '0';
+          }
+        }
+        if (revSec && revBox) {
+          if (reducedMotion) {
+            revSec.classList.add('is-visible');
+            if (ratingEl) ratingEl.textContent = '4,5';
+            if (countEl) countEl.textContent = '129';
+          } else {
+            new IntersectionObserver((es) => {
+              es.forEach((e) => { revSecVisible = e.isIntersecting; revSec.classList.toggle('is-visible', e.isIntersecting); syncCounters(); });
+            }, { threshold: 0.05 }).observe(revSec);
+            new IntersectionObserver((es) => {
+              es.forEach((e) => { counterBoxVisible = e.isIntersecting; syncCounters(); });
+            }, { threshold: 0.25, rootMargin: '0px 0px -24px 0px' }).observe(revBox);
+          }
+        }
+
+        let activeCategory = 'todos', cart = [], deliveryMode = 'entrega', notes = '';
+        const menuGrid = document.getElementById('menu-grid');
+        const bagBtn = document.getElementById('floating-bag-btn');
+        const bagCountEl = document.getElementById('floating-bag-count');
+        const drawer = document.getElementById('order-drawer');
+        const drawerTitle = document.getElementById('drawer-title');
+        const drawerContent = document.getElementById('drawer-content');
+        const drawerFooter = document.getElementById('drawer-footer');
+        const drawerTotal = document.getElementById('drawer-total');
+        const drawerWaLink = document.getElementById('drawer-whatsapp-link');
+
+        function renderMenu() {
+          const items = activeCategory === 'todos' ? MENU_ITEMS : MENU_ITEMS.filter((i) => i.category === activeCategory);
+          menuGrid.innerHTML = items.map((item, idx) => `
+            <div style="transition-delay: ${idx * 75}ms;" class="reveal-item flex">
+              <article class="menu-card group w-full bg-[#16161A]/90 border border-white/10 hover:border-[#FFB800]/55 rounded-2xl overflow-hidden flex flex-col transition-[transform,border-color,box-shadow] duration-200 ease-out hover:shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#1D1D22]">
+                  <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+                  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#16161A] via-transparent to-transparent opacity-80"></div>
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                  <div>
+                    <div class="flex items-center gap-2 text-xs text-[#F5F5F7]/60 font-medium">
+                      <span class="text-[#FFB800]">${item.categoryLabel}</span><span>·</span><span>${item.prepTime}</span>
+                      ${item.highlight ? `<span>·</span><span class="text-[#F5F5F7]/85">${item.highlight}</span>` : ''}
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between gap-3">
+                      <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#F5F5F7] tracking-tight leading-snug">${item.name}</h3>
+                      <span class="font-mono-num text-base sm:text-lg font-semibold text-[#FFB800] whitespace-nowrap shrink-0">${item.priceLabel}</span>
+                    </div>
+                    <p class="mt-2.5 text-sm text-[#F5F5F7]/70 leading-relaxed">${item.description}</p>
+                  </div>
+                  <div class="pt-2 flex items-center gap-2.5">
+                    <a href="${WA_BASE}?text=${encodeURIComponent('Olá! Quero pedir o ' + item.name + ' no Super Mario Lanche.')}" target="_blank" rel="noopener noreferrer" class="btn-shimmer-effect flex-1 inline-flex items-center justify-center gap-2 bg-[#E11D2A] hover:bg-[#c81622] text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-xl transition-all whitespace-nowrap">${WA_ICON}<span>Pedir no WhatsApp</span></a>
+                    <button type="button" data-add-id="${item.id}" class="add-bag-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border bg-[#0E0E10] text-[#F5F5F7] border-white/15 hover:border-[#FFB800]/60 hover:text-[#FFB800] text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0">+ Sacola</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          `).join('');
+
+          menuGrid.querySelectorAll('.menu-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              if (reducedMotion) return;
+              const r = card.getBoundingClientRect();
+              const rx = (-((e.clientY - r.top) / r.height - 0.5) * 5).toFixed(2);
+              const ry = (((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2);
+              card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+          });
+
+          menuGrid.querySelectorAll('.add-bag-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-add-id');
+              const found = MENU_ITEMS.find((m) => m.id === id);
+              if (!found) return;
+              const ex = cart.find((c) => c.item.id === id);
+              if (ex) ex.qty += 1; else cart.push({ item: found, qty: 1 });
+              btn.textContent = 'Adicionado';
+              setTimeout(() => { btn.textContent = '+ Sacola'; }, 900);
+              renderCart();
+            });
+          });
+        }
+
+        document.querySelectorAll('.menu-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            activeCategory = tab.getAttribute('data-category') || 'todos';
+            document.querySelectorAll('.menu-tab').forEach((t) => {
+              const on = t === tab;
+              t.setAttribute('aria-selected', String(on));
+              t.className = `menu-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${on ? 'bg-[#E11D2A] text-white' : 'text-[#F5F5F7]/70 hover:text-white hover:bg-white/5'}`;
+            });
+            renderMenu();
+          });
+        });
+
+        function fmtBRL(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }); }
+        function renderCart() {
+          const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+          const totalPrice = cart.reduce((s, c) => s + c.item.estimatedPrice * c.qty, 0);
+          bagBtn?.classList.toggle('hidden', totalItems === 0);
+          if (bagCountEl) bagCountEl.textContent = `Sacola (${totalItems})`;
+          if (drawerTitle) drawerTitle.textContent = `Seu Pedido (${totalItems})`;
+          if (cart.length === 0) {
+            drawerFooter?.classList.add('hidden');
+            drawerContent.innerHTML = '<div class="py-16 text-center"><p class="text-sm text-[#F5F5F7]/70">Sua sacola está vazia. Adicione lanches do cardápio para montar seu pedido.</p></div>';
+            return;
+          }
+          drawerFooter?.classList.remove('hidden');
+          if (drawerTotal) drawerTotal.textContent = fmtBRL(totalPrice);
+          const modeLabels = { entrega: 'Entrega sem contato', retirada: 'Retirada na porta', local: 'Refeição no local' };
+          const msg = ['Olá! Quero fazer o seguinte pedido no Super Mario Lanche:', '', ...cart.map((c) => `• ${c.qty}x ${c.item.name} (${c.item.priceLabel})`), '', `Modalidade: ${modeLabels[deliveryMode]}`, `Total estimado: ${fmtBRL(totalPrice)}`];
+          if (notes.trim()) msg.push(`Observações: ${notes.trim()}`);
+          if (drawerWaLink) drawerWaLink.href = `${WA_BASE}?text=${encodeURIComponent(msg.join('\n'))}`;
+
+          drawerContent.innerHTML = `
+            <ul class="space-y-3">
+              ${cart.map((c) => `
+                <li class="bg-[#16161A] border border-white/8 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0"><p class="text-sm font-semibold text-[#F5F5F7] truncate">${c.item.name}</p><p class="font-mono-num text-xs text-[#FFB800] mt-0.5">${c.item.priceLabel}</p></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-qty="${c.item.id}:-1" class="w-8 h-8 rounded-lg bg-[#0E0E10] border border-white/10 text-white">-</button>
+                    <span class="font-mono-num text-sm w-6 text-center text-white">${c.qty}</span>
+                    <button type="button" data-qty="${c.item.id}:1" class="w-8 h-8 rounded-lg bg-[#0E0E10] border border-white/10 text-white">+</button>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#F5F5F7]/70 mb-2">Como deseja receber?</p>
+              <div class="grid grid-cols-1 gap-1.5">
+                ${['entrega', 'retirada', 'local'].map((m) => `<button type="button" data-mode="${m}" class="mode-btn text-left px-3.5 py-2.5 rounded-xl border text-xs font-medium ${deliveryMode === m ? 'bg-[#E11D2A]/15 border-[#E11D2A] text-white' : 'bg-[#16161A] border-white/10 text-[#F5F5F7]/75'}">${modeLabels[m]}</button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <label for="order-notes-input" class="block text-xs font-semibold uppercase tracking-wider text-[#F5F5F7]/70 mb-2">Observações</label>
+              <textarea id="order-notes-input" rows="2" placeholder="Ex: Caprichar na maionese caseira..." class="w-full rounded-xl bg-[#16161A] border border-white/12 px-3.5 py-2.5 text-sm text-white">${notes}</textarea>
+            </div>
+          `;
+          drawerContent.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
+            const [id, d] = b.getAttribute('data-qty').split(':');
+            const entry = cart.find((c) => c.item.id === id);
+            if (entry) { entry.qty += Number(d); cart = cart.filter((c) => c.qty > 0); renderCart(); }
+          }));
+          drawerContent.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { deliveryMode = b.getAttribute('data-mode'); renderCart(); }));
+          document.getElementById('order-notes-input')?.addEventListener('input', (e) => { notes = e.target.value; renderCart(); });
+        }
+
+        bagBtn?.addEventListener('click', () => { drawer?.classList.remove('hidden'); renderCart(); });
+        document.getElementById('drawer-close')?.addEventListener('click', () => drawer?.classList.add('hidden'));
+        document.getElementById('drawer-clear')?.addEventListener('click', () => { cart = []; renderCart(); });
+
+        let openFaq = FAQ_ITEMS[0].id;
+        const faqList = document.getElementById('faq-list');
+        function renderFaq() {
+          faqList.innerHTML = FAQ_ITEMS.map((item, idx) => {
+            const open = openFaq === item.id;
+            return `
+              <div style="transition-delay: ${idx * 70}ms;" class="reveal-item rounded-2xl border bg-[#16161A]/90 transition-colors duration-300 ${open ? 'border-[#FFB800]/50' : 'border-white/10 hover:border-white/20'}">
+                <button type="button" data-faq="${item.id}" aria-expanded="${open}" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 rounded-2xl">
+                  <span class="font-display text-lg sm:text-xl font-semibold text-white tracking-tight">${item.question}</span>
+                  <svg class="w-5 h-5 text-[#FFB800] shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}">
+                  <div class="overflow-hidden"><p class="px-5 sm:px-6 pb-5 text-sm sm:text-base text-[#F5F5F7]/75 leading-relaxed">${item.answer}</p></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          faqList.querySelectorAll('[data-faq]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.getAttribute('data-faq');
+            openFaq = openFaq === id ? null : id;
+            renderFaq();
+          }));
+        }
+
+        renderMenu();
+        renderFaq();
+      })();
+    </script>
+  </body>
+</html>
